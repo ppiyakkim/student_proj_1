@@ -1,0 +1,57 @@
+# European Compounder Screener - configuration
+# All thresholds referenced in the build spec live here.
+
+universe:
+  min_market_cap_eur: 1_000_000_000
+  min_adtv_eur: 1_500_000
+  min_listing_age_years: 5
+  excluded_sectors: ["Banks", "Insurance", "Diversified Financials"]
+
+financial_health:
+  max_debt_to_ebitda: 3.5
+  min_interest_coverage: 4.0
+  exclude_negative_ebitda: true
+
+rd_capitalization:
+  amortization_years_by_sector:
+    "Pharmaceuticals, Biotechnology & Life Sciences": 10
+    "Semiconductors & Semiconductor Equipment": 6
+    "Software & Services": 5
+    "Food, Beverage & Tobacco": 5
+    "Household & Personal Products": 5
+    "Capital Goods": 4
+    default: 5
+
+leases:
+  strip_leases: true
+
+tax:
+  trailing_years: 3
+  outlier_std_dev_threshold: 2.0
+  min_history_years_for_outlier_check: 10
+
+investment:
+  denominator_floor_pct_of_invested_capital: 0.01
+
+spread_persistence:
+  min_spread_pp: 5.0
+  min_years_meeting_spread: 4
+  window_years: 5
+  volatility_window_years: 6
+  volatility_zscore_flag_threshold: 1.5
+
+wacc:
+  min_weekly_return_years: 2
+  min_regression_r2: 0.15
+  risk_free_rate: 0.025
+  equity_risk_premium_default: 0.055  # Damodaran-style Europe default, override per run
+
+asset_growth:
+  cagr_window_years: 4
+  flag_top_quartile: true
+
+restatement_check:
+  yoy_move_threshold_pct: 0.40
+
+output:
+  top_n_report: 40
